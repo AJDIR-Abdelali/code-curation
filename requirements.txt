@@ -1,0 +1,5 @@
+requests>=2.31
+pyyaml>=6.0
+tqdm>=4.66
+jsonschema>=4.23
+python-slugify>=8.0

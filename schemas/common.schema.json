@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CommonRecord",
+  "type": "object",
+  "required": ["id", "task", "input", "output", "metadata"],
+  "properties": {
+    "id": { "type": "string" },
+    "task": { "type": "string", "enum": ["codegen", "debugging", "refactor", "docs"] },
+    "input": { "type": "string" },
+    "output": { "type": "string" },
+    "metadata": {
+      "type": "object",
+      "required": ["repo", "path", "commit", "license", "hash", "checks", "split"],
+      "properties": {
+        "repo": { "type": "string" },
+        "path": { "type": "string" },
+        "commit": { "type": "string" },
+        "license": { "type": "string" },
+        "hash": { "type": "string" },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "license": { "type": "string" },
+            "secrets": { "type": "string" },
+            "sast": { "type": "string" }
+          }
+        },
+        "split": { "type": "string", "enum": ["train", "val", "test"] }
+      }
+    }
+  }
+}

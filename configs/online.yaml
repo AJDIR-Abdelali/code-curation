@@ -1,0 +1,29 @@
+run_id: "online-001"
+
+sources:
+  github:
+    query: "language:Python stars:>5000"   # broad & safe; adjust anytime
+    max_repos: 3                           # start small to be fast
+    use_github: true
+    token_env: ""              # read from your env if set
+  local_datasets: []                       # ⟵ online-only (no local repos)
+
+compliance:
+  license_allow: ["MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"]
+
+security:
+  enable_sast: true
+  enable_secrets: true
+  enable_malware: true
+
+cleaning:
+  drop_tests: true
+  max_file_mb: 1.0                         # bump a bit to avoid dropping too much
+  dedupe_level: "file"                     # fastest & fine for first run
+  run_formatter: false
+
+branch: "codegen"                          # easiest branch for first success
+
+output:
+  type: "finetune"                         # will write train/val/test .jsonl
+  version: "v1"

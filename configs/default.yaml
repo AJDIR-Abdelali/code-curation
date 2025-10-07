@@ -1,0 +1,30 @@
+run_id: "trial-001"
+
+sources:
+  github:
+    query: "language:Python stars:>100"
+    max_repos: 10          # keep modest for demo; raise later
+    use_github: false      # set true to hit GitHub's search API (unauth ok but slower)
+    token_env: "GITHUB_TOKEN"  # optional; boosts rate limit when set
+  local_datasets:
+    - "examples/sample_py_repos"   # put some small repos here for quick runs
+
+compliance:
+  license_allow: ["MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"]
+
+security:
+  enable_sast: true
+  enable_secrets: true
+  enable_malware: true
+
+cleaning:
+  drop_tests: true
+  max_file_mb: 1.0
+  dedupe_level: "function"   # file | function
+  run_formatter: false
+
+branch: "codegen"            # choose: debugging | codegen | refactor | docs
+
+output:
+  type: "finetune"           # finetune | rag
+  version: "v1"

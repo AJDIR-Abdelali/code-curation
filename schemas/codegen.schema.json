@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodeGenRecord",
+  "type": "object",
+  "allOf": [{ "$ref": "common.schema.json" }],
+  "properties": {
+    "task": { "const": "codegen" }
+  }
+}

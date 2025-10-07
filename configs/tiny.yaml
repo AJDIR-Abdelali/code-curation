@@ -1,0 +1,23 @@
+run_id: "tiny-quick"
+sources:
+  github:
+    query: "language:Python stars:>5000"
+    max_repos: 0
+    use_github: false
+  local_datasets:
+    - "examples/sample_py_repos"
+compliance:
+  license_allow: ["MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"]
+security:
+  enable_sast: true
+  enable_secrets: true
+  enable_malware: true
+cleaning:
+  drop_tests: true
+  max_file_mb: 0.5
+  dedupe_level: "file"
+  run_formatter: false
+branch: "codegen"
+output:
+  type: "finetune"
+  version: "v1"
